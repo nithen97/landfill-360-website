@@ -1,6 +1,6 @@
 # Landfill 360 website
 
-Interactive landfill intelligence website with a cinematic five-layer 3D tour and sample operations dashboard.
+Interactive landfill intelligence website with a five-layer 3D tour and sample operations dashboard.
 
 Static HTML, CSS and JavaScript with Three.js. Serve this directory using any static HTTP server.
 
