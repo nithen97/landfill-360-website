@@ -35,3 +35,23 @@
 @media(max-width:1100px) and (min-width:761px){.layer-picker button{padding:10px 9px;font-size:10px}.chapter-progress button{width:20px}.drag-hint{display:none}}
 @media(max-width:760px){.journey{height:600svh}.layer-picker{max-width:96%;padding:5px}.layer-picker button{font-size:10px;padding:10px 8px}.layer-dot{display:none}.pond-marker{font-size:8px;padding:5px 7px}.chapter-progress button{width:17px}.topography-legend{top:8px;left:18px;width:120px;padding:8px 10px;font-size:7px}.equipment-summary{gap:8px}.equipment-summary strong{font-size:14px}.equipment-summary small{font-size:9px}.equipment-table{font-size:10px}.equipment-table th{font-size:9px}.equipment-specs{gap:15px}.equipment-specs dd{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.journey{height:auto}}
+
+/* Product-stage refinement: quiet chrome and reversible editorial transitions. */
+.stage-content{display:grid;align-items:center}
+.chapter{display:block;grid-area:1/1;opacity:0;visibility:hidden;pointer-events:none;transform:translate3d(0,18px,0);transition:opacity .42s ease,transform .75s cubic-bezier(.22,1,.36,1),visibility 0s .42s}
+.chapter.active{opacity:1;visibility:visible;pointer-events:auto;transform:translate3d(0,0,0);animation:none;transition-delay:.12s,.12s,0s}
+.chapter h1,.chapter h2{font-weight:600;letter-spacing:-.055em;text-wrap:balance}
+.stage .hero-description{font-weight:400;line-height:1.6;color:#aebdb8}
+.chapter-details{opacity:.7;font-size:12px;letter-spacing:.02em}
+.stage{background:#091616}
+.layer-picker{background:rgba(16,32,27,.76);backdrop-filter:saturate(150%) blur(20px);border:1px solid #ffffff18;box-shadow:none;padding:6px}
+.layer-picker button{transition:background .35s ease,color .35s ease;min-height:40px}
+.scene-tools button{background:transparent;border-color:#ffffff20;opacity:.65;transition:opacity .25s}
+.scene-tools button:hover,.scene-tools button:focus-visible{opacity:1}
+.button{box-shadow:none;transition:transform .25s cubic-bezier(.22,1,.36,1),background .25s}
+.button:active{transform:scale(.95)}
+.journey-bottom:before,.journey-bottom:after{content:'';position:absolute;left:0;right:0;bottom:-16px;height:1px;background:#ffffff10}
+.journey-bottom:after{background:var(--mint);transform-origin:left;transform:scaleX(var(--journey-progress,0));opacity:.55}
+@media(min-width:761px){.journey{height:720svh}.stage .hero-description{font-size:17px}.stage-content{top:49%}.chapter-details{margin-top:30px}.scene-tools button{width:38px;height:38px}}
+@media(max-width:760px){.chapter{transform:translate3d(0,10px,0)}.chapter.active{transform:none}.layer-picker button{min-height:40px}.scene-tools button{width:36px;height:36px}}
+@media(prefers-reduced-motion:reduce){.journey{height:auto}.chapter{transition:none;transform:none}.chapter:not(.active){display:none}.journey-bottom:before,.journey-bottom:after{display:none}}

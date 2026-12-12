@@ -174,14 +174,14 @@ export function createLandfill(container,onAsset){
   let progress=0,userYaw=0,manualLayer=null,lastGas=-1,lastWater=-1,lastSurface=-1,drag=null,visible=true,lastFrame=0,ambientSeconds=0;
   const keyframes=[
     [0,170,.16,.66,0,6,-1],[.12,164,.08,.74,0,6,0],
-    [.23,85,-.18,.39,-16,20,0],[.29,82,.05,.42,-13,20,-3],[.34,166,.08,.8,0,5,0],
-    [.43,160,.02,1.25,0,5,0],[.5,166,.08,1.1,0,4,-2],
+    [.22,88,-.16,.43,-16,19,0],[.29,84,-.06,.45,-13,19,-3],[.34,166,.08,.8,0,5,0],
+    [.42,160,.02,1.25,0,5,0],[.5,162,.05,1.22,0,4,-2],
     [.61,130,.08,1.1,-12,0,-17],[.68,133,.1,1.14,-9,0,-15],
     [.74,170,.15,.72,0,6,-3],[.8,149,.03,.88,8,4,-2],
-    [.87,87,-.2,.64,15,6,-8],[.93,98,-.13,.68,26,3,-25],
+    [.86,94,-.16,.66,15,6,-8],[.93,100,-.10,.72,26,3,-25],
     [1,170,.1,.7,0,5,-3]
   ];
-  function cameraPose(p){let i=0;while(i<keyframes.length-2&&p>keyframes[i+1][0])i++;const a=keyframes[i],b=keyframes[i+1],t=smooth((p-a[0])/(b[0]-a[0]));return a.slice(1).map((n,j)=>lerp(n,b[j+1],t));}
+  function cameraPose(p){let i=0;while(i<keyframes.length-2&&p>keyframes[i+1][0])i++;const a=keyframes[i],b=keyframes[i+1],u=clamp((p-a[0])/(b[0]-a[0]),0,1),t=u*u*u*(u*(u*6-15)+10);return a.slice(1).map((n,j)=>lerp(n,b[j+1],t));}
   function draw(){const p=reduced?0:progress;
     const topoAmount=manualLayer?Number(manualLayer==='topography'):smooth((p-.34)/.06)*(1-smooth((p-.5)/.06));
     const utilityAmount=manualLayer?Number(manualLayer==='utilities'):smooth((p-.53)/.06)*(1-smooth((p-.71)/.06));
@@ -226,9 +226,8 @@ export function createLandfill(container,onAsset){
   renderer.domElement.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw:userYaw};});
   renderer.domElement.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>5){renderer.domElement.setPointerCapture(e.pointerId);userYaw=drag.yaw-dx*.006;draw();}});
   renderer.domElement.addEventListener('pointerup',()=>{drag=null;});renderer.domElement.addEventListener('pointercancel',()=>{drag=null;});
-  function animate(time){requestAnimationFrame(animate);if(time-lastFrame<40)return;const dt=Math.min((time-lastFrame)/1000,.08);lastFrame=time;if(!visible||document.hidden||reduced)return;ambientSeconds+=dt;draw();}
+  function animate(time){requestAnimationFrame(animate);if(time-lastFrame<16)return;const dt=Math.min((time-lastFrame)/1000,.08);lastFrame=time;if(!visible||document.hidden||reduced)return;ambientSeconds+=dt;draw();}
   if(!reduced)requestAnimationFrame(animate);
   container.classList.add('ready');container.dataset.wellCount=String(heads.length);resize();
   return {setLayer(value){manualLayer=value;draw();},setChapter(){},setProgress(value){const next=clamp(value,0,1);if(next===progress&&manualLayer===null)return;progress=next;manualLayer=null;draw();},rotate(delta){userYaw-=delta;draw();}};
 }
-
